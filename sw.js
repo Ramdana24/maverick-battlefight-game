@@ -1,9 +1,9 @@
 /* Ambil dari internet dulu (supaya update langsung masuk), pakai simpanan kalau offline. */
-const CACHE = 'maverick-v73';
+const CACHE = 'maverick-v77';
 const scripts = async () => [...(await (await fetch('index.html', { cache: 'reload' })).text()).matchAll(/(?:src|href)="([^"#]+\.(?:js|css|png|webmanifest))"/g)].map(m => m[1]);
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil((async () => {
   const c = await caches.open(CACHE);
-  const list = ['./', 'index.html', ...await scripts(), ...['tanker', 'striker', 'controller', 'support'].map(n => `assets/rosters/${n}.jpeg`)];
+  const list = ['./', 'index.html', ...await scripts(), ...['tanker', 'striker', 'controller', 'support'].map(n => `assets/rosters/${n}.jpeg`), 'assets/rosters/Loki.jpeg', 'assets/rosters/Icon_Controller.jpeg', 'assets/rosters/Loki_icon.jpeg'];
   await Promise.all(list.map(u => c.add(u).catch(() => {})));
 })()); });
 self.addEventListener('activate', e => e.waitUntil(clients.claim()));
